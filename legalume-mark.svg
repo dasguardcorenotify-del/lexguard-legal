@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Legalume shield monogram">
+  <defs>
+    <linearGradient id="bg" x1="58" y1="30" x2="455" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050C14"/>
+      <stop offset="1" stop-color="#0D1926"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="88" y1="60" x2="424" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#253D58"/>
+      <stop offset=".54" stop-color="#07111D"/>
+      <stop offset="1" stop-color="#050C14"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="118" y1="92" x2="386" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4EDDE"/>
+      <stop offset="1" stop-color="#C9BEA9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="152" y1="128" x2="358" y2="385" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F0D28A"/>
+      <stop offset="1" stop-color="#9A6E28"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="260" y1="150" x2="380" y2="282" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#57B8E5"/>
+      <stop offset="1" stop-color="#1C6D9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#bg)"/>
+  <path d="M256 48 396 96 468 228 424 388 256 470 88 388 44 228 116 96Z" fill="url(#seal)" stroke="#D9B66D" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M256 94 370 136 424 236 386 356 256 420 126 356 88 236 142 136Z" fill="url(#enamel)" stroke="#405367" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M168 146H232V302H350V368H168Z" fill="url(#gold)"/>
+  <path d="M274 144 366 226V300L274 218Z" fill="url(#blue)"/>
+  <path d="M202 176V286M202 332H304" fill="none" stroke="#07111D" stroke-width="24" stroke-linecap="round"/>
+  <path d="M126 184 184 146M326 388 392 348M256 94V142M104 270H166M352 146 402 184" fill="none" stroke="#D9B66D" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  <g fill="#D9B66D">
+    <circle cx="126" cy="184" r="10"/>
+    <circle cx="326" cy="388" r="10"/>
+    <circle cx="256" cy="94" r="10"/>
+  </g>
+  <g fill="#2E9ED0">
+    <circle cx="274" cy="218" r="9"/>
+    <circle cx="366" cy="226" r="9"/>
+  </g>
+  <path d="M72 256C105 156 184 84 296 64" fill="none" stroke="#57B8E5" stroke-width="4" opacity=".18"/>
+  <path d="M440 256C402 360 318 428 214 448" fill="none" stroke="#D9B66D" stroke-width="4" opacity=".18"/>
+</svg>

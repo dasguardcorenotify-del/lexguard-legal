@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /lexguard-legal/
+
+Sitemap: https://dasguardcorenotify-del.github.io/lexguard-legal/sitemap.xml

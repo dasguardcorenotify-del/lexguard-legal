@@ -3,41 +3,239 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LexGuard AI Privacy Policy</title>
-    <meta name="robots" content="noindex,nofollow" />
+    <title>Legalume Privacy Policy</title>
+    <meta name="description" content="How Legalume handles local documents, OCR, Google Play purchase verification, SDK diagnostics, sharing, retention and deletion." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://dasguardcorenotify-del.github.io/lexguard-legal/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://dasguardcorenotify-del.github.io/lexguard-legal/privacy.html" />
+    <link rel="alternate" hreflang="tr" href="https://dasguardcorenotify-del.github.io/lexguard-legal/privacy_tr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dasguardcorenotify-del.github.io/lexguard-legal/privacy.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Legalume" />
+    <meta property="og:title" content="Legalume Privacy Policy" />
+    <meta property="og:description" content="Clear boundaries for local documents, purchase verification, SDK diagnostics, sharing and deletion." />
+    <meta property="og:url" content="https://dasguardcorenotify-del.github.io/lexguard-legal/privacy.html" />
+    <meta property="og:image" content="https://dasguardcorenotify-del.github.io/lexguard-legal/og-legalume.png" />
+    <link rel="icon" href="legalume-mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="shell">
-      <section class="card">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Legalume home"><img src="legalume-mark.svg" alt="" width="42" height="42" />Legalume</a><nav class="site-nav" aria-label="Primary navigation"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="privacy_tr.html" lang="tr">Türkçe</a></nav></div></header>
+    <main id="main" class="shell">
+      <section class="card legal-copy">
         <nav>
-          <a href="index.html">Legal Center</a>
+          <a href="index.html">Home</a>
           <a href="terms.html">Terms of Use</a>
+          <a href="data-deletion.html">Data deletion</a>
           <a href="privacy_tr.html">TR</a>
         </nav>
-        <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: May 27, 2026</p>
+        <h1>Legalume Privacy Policy</h1>
+        <p class="meta">Last updated: August 23, 2026 · Applies to the Android release where live AI analysis is disabled</p>
+
+        <h2>1. Product and account scope</h2>
         <p>
-          LexGuard AI supports legal document workflows through encrypted local
-          vault storage, scanning, OCR, and analysis preparation.
+          Legalume is an Android document, OCR, secure local workspace, and business
+          recovery organization tool. It is software, not a law firm, and does not
+          provide legal advice or guarantee payment, recovery, or any legal or business
+          outcome.
         </p>
-        <h2>Legal Notice</h2>
         <p>
-          The application does not replace legal counsel. Outputs are not legal
-          advice and must be reviewed by authorized legal professionals.
+          Legalume does not currently provide a developer-operated user account, sign-in,
+          or cloud document account. It creates a random app-installation identifier only
+          to protect Google Play premium verification; that identifier is not a user
+          account.
         </p>
-        <h2>Data Handling Summary</h2>
+
+        <h2>2. Local data</h2>
+        <p>The app can process the following data on the device:</p>
         <ul>
-          <li>Documents are stored in app-private storage.</li>
-          <li>Document files and extraction cache are encrypted at rest.</li>
-          <li>Sensitive document text is not written to logs.</li>
-          <li>No mobile LLM API key is embedded in the app.</li>
+          <li>imported or scanned files and camera images;</li>
+          <li>OCR/extracted text;</li>
+          <li>Vault/workspace organization;</li>
+          <li>
+            Business Recovery cases, counterparty and business-profile details, amounts,
+            payment records, dates, notes, timelines, contact details, and message drafts;
+          </li>
+          <li>
+            local preferences, reminder records, app-lock settings, and AI-consent metadata;
+          </li>
+          <li>a user-previewed diagnostic report.</li>
         </ul>
-        <h2>Contact</h2>
         <p>
-          Support: <span class="mail">dasguardcore.notify@gmail.com</span>
+          These items are stored in app-private paths and protected by the application's
+          local storage/security design. Documents and extraction cache use the
+          app-managed encrypted durable-storage path. Android backup and device-transfer
+          extraction are disabled for app-private data.
         </p>
+        <p>
+          Camera scanning and OCR are performed on-device. Live AI analysis is disabled
+          and fail-closed in this release, so Legalume does not send an AI document scope
+          or question off device. Any future AI-enabled release requires a new consent,
+          provider, retention, Data Safety and policy review before activation.
+        </p>
+        <p>
+          The app has no advertising SDK, first-party remote analytics SDK, or automatic
+          crash-report upload. The bundled Google ML Kit components may independently
+          collect device/app information, performance or API metrics, error events, and
+          per-installation identifiers for diagnostics and usage analytics as described
+          in Google's ML Kit disclosure.
+        </p>
+
+        <h2>3. User-controlled export and sharing</h2>
+        <p>
+          Copy, export, diagnostic-report share, and document share begin only after a
+          user action. The selected Android application or destination then handles the
+          copy under its own terms and privacy practices. Legalume does not automatically
+          send recovery messages to counterparties.
+        </p>
+        <p>
+          The user can also create a password-protected <code>.lgbak</code> archive. Its
+          content is authenticated-encrypted with a password-derived Argon2id key and
+          chunked AES-256-GCM before the user selects an external destination. Restore
+          uses the user-selected Android content stream and an app-private temporary copy.
+          Copies exported outside app-private storage remain under the user's control.
+        </p>
+
+        <h2>4. Google Play purchase verification</h2>
+        <p>
+          When a user starts, restores, or resynchronizes a premium Google Play purchase,
+          the app sends limited data over HTTPS to the configured Legalume entitlement
+          service:
+        </p>
+        <ul>
+          <li>Google Play purchase token;</li>
+          <li>package name, product ID, and purchase type;</li>
+          <li>a random app-installation ID;</li>
+          <li>
+            request timestamp, nonce, short-lived session ID, and HMAC authentication
+            metadata.
+          </li>
+        </ul>
+        <p>
+          The service uses Google Play/Android Publisher to validate the purchase and
+          receives or derives purchase status such as expiry, auto-renewal,
+          acknowledgement, void/refund state, and an entitlement decision. The service
+          uses the connection IP transiently to derive a keyed rate-limit identifier; the
+          application service does not intentionally log or retain the raw IP.
+        </p>
+        <p>
+          The purposes are premium app functionality, replay/rate-limit protection, fraud
+          prevention, security, and purchase compliance. No document, OCR, case, message,
+          biometric template, contact list, location, advertising identifier, or AI
+          document payload is included in the purchase-verification request.
+        </p>
+        <p>
+          Release entitlement endpoints must use HTTPS and cleartext traffic is disabled.
+          If verification is unavailable, premium stays locked.
+        </p>
+
+        <h2>5. Retention</h2>
+        <p>The current purchase-verification code enforces these bounds:</p>
+        <table>
+          <thead>
+            <tr><th>Server state</th><th>Default</th><th>Maximum</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Signed session</td><td>10 minutes</td><td>60 minutes</td></tr>
+            <tr><td>Decision/idempotency cache</td><td>24 hours</td><td>168 hours</td></tr>
+            <tr><td>Raw purchase-token reconciliation</td><td>168 hours</td><td>720 hours</td></tr>
+            <tr><td>RTDN deduplication</td><td>168 hours</td><td>720 hours</td></tr>
+            <tr><td>Minimal audit metadata</td><td>30 days</td><td>90 days</td></tr>
+            <tr><td>Installation-deletion fence tombstone</td><td>30 days</td><td>90 days</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Request nonces expire with their session. Expired state is purged during normal
+          operation or through an authenticated administrative retention operation. The
+          deletion tombstone contains only a keyed installation hash, a globally unique
+          generation, deleting/deleted state, and its expiry; it exists solely to reject
+          late writes and finish deletion safely after an in-flight operation or process
+          crash. The
+          entitlement service uses protected transactional storage for the limited server
+          state described above.
+        </p>
+        <p>
+          Local data remains until the user deletes it, uses the in-app deletion action,
+          clears Android app data, or uninstalls, subject to copies the user exported.
+        </p>
+        <p>
+          Live AI analysis is disabled in this release. No AI provider receives document
+          text or questions through Legalume while that release control remains off.
+        </p>
+
+        <h2>6. Deletion and subscriptions</h2>
+        <p>
+          Settings → <strong>Delete local data</strong> first blocks ongoing app writes,
+          then removes local Vault/temp files, recovery data, scheduled reminders, the
+          complete Legalume secure-storage namespace, and local entitlement
+          installation/session credentials. It also attempts authenticated deletion of
+          installation-linked server state. User-exported backup archives outside
+          app-private storage are not deleted by the app.
+        </p>
+        <p>
+          When the entitlement service is configured and active, an authenticated deletion
+          with no active operation immediately removes that installation's
+          sessions/nonces, install/session rate-limit buckets, and installation-linked
+          minimal audit events. If an operation is already active, the service first
+          blocks the old installation generation, returns a pending result, and removes
+          that state automatically when the renewable operation lease ends or expires.
+          The minimal deletion-fence tombstone then remains only for the bounded period
+          above. Purchase-token reconciliation, Real-time Developer Notification
+          deduplication, and token-level fraud/decision state are retained only for the
+          bounded periods above. The app has no account to delete.
+        </p>
+        <p>
+          Deleting Legalume data does not cancel a Google Play subscription. Subscription
+          cancellation is managed separately in Google Play; cancellation does not delete
+          local Legalume data.
+        </p>
+
+        <h2>7. Other parties and infrastructure</h2>
+        <ul>
+          <li>
+            <strong>Google Play Billing / Google Android Publisher:</strong> purchase,
+            subscription, refund/void, and entitlement verification.
+          </li>
+          <li>
+            <strong>Entitlement-service infrastructure:</strong> protected network delivery,
+            execution and bounded storage for purchase verification under the developer's
+            instructions.
+          </li>
+          <li>
+            <strong>Google ML Kit / Google Play services:</strong> scanner/model delivery
+            plus the SDK diagnostics and usage data described in Google's published
+            disclosure.
+          </li>
+          <li>
+            <strong>User-selected Android recipients:</strong> only when the user
+            deliberately exports or shares content.
+          </li>
+        </ul>
+        <p>
+          No data sale or advertising use is implemented.
+        </p>
+
+        <h2>8. Security boundary</h2>
+        <p>
+          Legalume uses app-private storage, app-managed encryption for protected local
+          data paths, HTTPS-only entitlement transport, signed requests, replay
+          protection, bounded retention, and fail-closed premium decisions. Optional
+          biometric authentication is performed by Android; Legalume does not receive or
+          store biometric templates. No system can guarantee absolute security.
+        </p>
+
+        <h2>9. Children</h2>
+        <p>Legalume is a professional document and business-workflow tool intended for adults and is not designed for children.</p>
+
+        <h2>10. Your choices and privacy requests</h2>
+        <p>You can deny camera/notification permissions, disable app lock or screenshot protection, choose whether to export/share, and delete local data in Settings. Subject to applicable law, privacy questions or requests may be sent to <a class="mail" href="mailto:dasguardcore.notify@gmail.com">dasguardcore.notify@gmail.com</a>. Because Legalume has no account and most content remains only on your device, the developer may not possess or be able to identify that local content.</p>
+
+        <h2>11. Developer, updates and contact</h2>
+        <p>Legalume is operated by the developer identified on its Google Play listing. Product and privacy contact: <a class="mail" href="mailto:dasguardcore.notify@gmail.com">dasguardcore.notify@gmail.com</a>.</p>
+        <p>This policy may change when product behavior, providers, law or Play requirements change. The date above identifies the current revision. A material change must be reflected in the app, Play Data Safety answers and public page together.</p>
       </section>
     </main>
+    <footer class="site-footer"><div class="footer-inner"><span>© 2026 Legalume · Software, not legal advice.</span><nav aria-label="Footer navigation"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="privacy_tr.html" lang="tr">Türkçe</a></nav></div></footer>
   </body>
 </html>
