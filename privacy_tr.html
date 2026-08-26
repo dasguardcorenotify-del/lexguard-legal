@@ -31,7 +31,7 @@
           <a href="privacy.html">EN</a>
         </nav>
         <h1>Legalume Gizlilik Politikası</h1>
-        <p class="meta">Son güncelleme: 23 Ağustos 2026 · Canlı AI analizinin kapalı olduğu Android sürümü için geçerlidir</p>
+        <p class="meta">Son güncelleme: 24 Ağustos 2026 · Canlı AI analizinin kapalı olduğu Android sürümü için geçerlidir</p>
 
         <h2>1. Ürün ve hesap kapsamı</h2>
         <p>
@@ -76,11 +76,15 @@
           yeni rıza, sağlayıcı, saklama, Data Safety ve politika incelemesi gerektirir.
         </p>
         <p>
-          Uygulamada reklam SDK'sı, birinci taraf uzaktan analiz SDK'sı veya otomatik
-          çökme raporu yüklemesi yoktur. Paketteki Google ML Kit bileşenleri, Google'ın
-          ML Kit açıklamasında belirtildiği üzere tanılama ve kullanım analitiği amacıyla
-          cihaz/uygulama bilgisi, performans veya API ölçümleri, hata olayları ve kurulum
-          kimlikleri toplayabilir.
+          Uygulamada reklam SDK'sı, birinci taraf uzak davranış analizi SDK'sı veya otomatik
+          çökme raporu yüklemesi yoktur. Paketlenmiş Google SDK'larının ayrı operasyonel
+          telemetri yolları vardır. Google ML Kit bileşenleri; Google'ın ML Kit açıklamasında
+          belirtildiği üzere tanılama ve kullanım analizi için cihaz/uygulama bilgisi,
+          performans veya API ölçümleri, hata olayları ve kurulum başına kimlikleri bağımsız
+          olarak toplayabilir. Google Play Billing kütüphanesi; kütüphane işlem olaylarını,
+          faturalandırma yanıt/alt-yanıt kodlarını ve hata/debug metaverisini operasyonel
+          tanılama amacıyla Google'a gönderebilir. Bu SDK akışları Legalume'un birinci taraf
+          davranış analizi değildir.
         </p>
 
         <h2>3. Kullanıcı kontrollü dışa aktarma ve paylaşma</h2>
@@ -131,10 +135,10 @@
         </p>
 
         <h2>5. Saklama</h2>
-        <p>Mevcut satın alma doğrulama kodu şu sınırları uygular:</p>
+        <p>Mevcut satın alma doğrulama kodu, yapılandırılan yaşam sürelerini şu varsayılan ve azami değerlerle sınırlar:</p>
         <table>
           <thead>
-            <tr><th>Sunucu durumu</th><th>Varsayılan</th><th>Azami</th></tr>
+            <tr><th>Sunucu durumu</th><th>Varsayılan yaşam süresi</th><th>Yapılandırılabilir azami yaşam süresi</th></tr>
           </thead>
           <tbody>
             <tr><td>İmzalı oturum</td><td>10 dakika</td><td>60 dakika</td></tr>
@@ -146,13 +150,20 @@
           </tbody>
         </table>
         <p>
-          İstek nonce'ları oturumla sona erer. Süresi dolan durum normal işlemlerde veya
-          kimliği doğrulanmış yönetici saklama işlemiyle temizlenir. Silme engel kaydı
-          yalnızca anahtarlı kurulum hash'i, küresel olarak benzersiz nesil,
-          siliniyor/silindi durumu ve sona erme zamanını içerir; tek amacı geç yazmaları
-          reddetmek ve devam eden işlem ya da süreç çökmesi sonrasında silmeyi güvenle
-          tamamlamaktır. Entitlement hizmeti, yukarıda açıklanan sınırlı sunucu durumu
-          için korunan işlemsel depolama kullanır.
+          İstek nonce'ları oturumla sona erer. Sürenin dolması durumu fiziksel silmeye uygun
+          hâle getirir; kod, tam sona erme anında silindiğini iddia etmek yerine saklama
+          temizliğini normal hizmet istekleri sırasında fırsat buldukça veya kimliği
+          doğrulanmış yönetici saklama işlemiyle çalıştırır. Silme engel kaydı yalnızca
+          anahtarlı kurulum hash'i, küresel olarak benzersiz nesil, siliniyor/silindi durumu
+          ve sona erme zamanını içerir; tek amacı geç yazmaları reddetmek ve devam eden işlem
+          ya da süreç çökmesi sonrasında silmeyi güvenle tamamlamaktır. Entitlement hizmeti,
+          yukarıda açıklanan sınırlı sunucu durumu için korunan işlemsel depolama kullanır.
+        </p>
+        <p>
+          Bunlar kod düzeyindeki yapılandırma sınırlarıdır; canlı hizmetin kesin silme
+          süresinin kanıtı değildir. Üretim dağıtım ayarları, host/proxy günlükleri, veri
+          tabanı yedekleri ve temizleme yolunun işletimi yayından önce bağımsız olarak
+          doğrulanmalıdır; bu aday doğrulanmamış bir canlı saklama süresi iddia etmez.
         </p>
         <p>
           Yerel veri; kullanıcı silene, uygulama içi silme işlemini kullanana, Android
@@ -168,23 +179,32 @@
         <p>
           Ayarlar → <strong>Yerel verileri sil</strong> işlemi önce devam eden uygulama
           yazımlarını engeller; ardından yerel Kasa/geçici dosyaları, alacak verilerini,
-          planlanmış hatırlatıcıları, Legalume'a ait güvenli depolama alanının tamamını ve
-          yerel entitlement kurulum/oturum kimliklerini siler. Ayrıca kuruluma bağlı
-          sunucu durumunu kimliği doğrulanmış bir istekle silmeyi dener. Uygulama dışına
-          aktarılmış yedek arşivleri uygulama tarafından silinmez.
+          yerel hatırlatıcı kayıtlarını, Legalume'a ait güvenli depolama alanının tamamını ve
+          yerel entitlement kurulum/oturum kimliklerini siler. Bu yerel kimlikleri silmeden
+          önce kuruluma bağlı sunucu durumunu kimliği doğrulanmış bir istek ve sınırlı yeniden
+          denemeyle silmeyi ve planlanmış Android bildirimlerini iptal etmeyi dener. Uygulama
+          dışına aktarılmış yedek arşivleri uygulama tarafından silinmez.
         </p>
         <p>
           Entitlement hizmeti yapılandırılmış ve etkin olduğunda, etkin işlem yoksa kimliği
           doğrulanmış silme o kurulumun oturum/nonce'larını, kurulum/oturum hız-sınırı
           kovalarını ve kuruluma bağlı asgari denetim olaylarını hemen siler. Önceden
-          başlamış bir işlem varsa hizmet önce eski kurulum neslini engeller, beklemede
-          sonucu döndürür ve yenilenebilir işlem lease'i bittiğinde ya da sona erdiğinde
-          bu durumu otomatik siler. Asgari silme-yazma-engeli kaydı yalnızca
-          yukarıdaki sınırlı süre boyunca kalır. Satın alma token'ı uzlaştırma, Gerçek
-          Zamanlı Geliştirici Bildirimi tekrar
-          önleme ve token düzeyindeki dolandırıcılık/karar durumu yalnızca yukarıdaki
-          sınırlı süreler boyunca tutulur. Uygulamada silinecek bir kullanıcı hesabı
-          yoktur.
+          başlamış bir işlem varsa hizmet önce eski kurulum neslini engeller ve beklemede
+          sonucu döndürür. Bu durum işlem tamamlandığında veya yenilendiğinde, kimliği
+          doğrulanmış başka bir silme isteğinde ya da yenilenebilir işlem lease'i sona
+          erdikten sonraki normal-istek/yönetici saklama temizliğinde sonlandırılır. Asgari
+          silme-yazma-engeli kaydı bundan sonra yukarıdaki yaşam süresi ve temizleme sınırına
+          tabidir. Satın alma token'ı uzlaştırma, Gerçek Zamanlı Geliştirici Bildirimi tekrar
+          önleme ve token düzeyindeki dolandırıcılık/karar durumu da yukarıdaki yaşam süresi
+          ve temizleme sınırına tabidir. Uygulamada silinecek bir kullanıcı hesabı yoktur.
+        </p>
+        <p>
+          Uygulama uzak kurulum temizliğini veya planlanmış bildirimlerin iptalini
+          doğrulayamazsa eski yerel kurulum/oturum kimliklerini yine siler ve ilgili
+          temizliği doğrulanmamış olarak bildirir. Yerel silmeyi yeniden çalıştırmanın eski
+          kurulumu hedefleyebileceğini iddia etmez. Kalan hizmet durumu yukarıdaki kod düzeyi
+          yaşam süresi ve temizleme sınırlarına tabidir; canlı üretim saklama yolu zorunlu
+          bir yayın doğrulama kapısı olarak açık kalır.
         </p>
         <p>
           Legalume verilerini silmek Google Play aboneliğini iptal etmez. Abonelik iptali
@@ -194,8 +214,13 @@
         <h2>7. Diğer taraflar ve altyapı</h2>
         <ul>
           <li>
-            <strong>Google Play Billing / Google Android Publisher:</strong> satın alma,
-            abonelik, iade/iptal ve entitlement doğrulaması.
+            <strong>Google Play Billing:</strong> satın alma ve abonelik işlemleri ile
+            yukarıda açıklanan kütüphane işlemi, faturalandırma yanıt/alt-yanıtı ve
+            hata/debug telemetri yolu.
+          </li>
+          <li>
+            <strong>Google Android Publisher:</strong> backend satın alma, abonelik,
+            iade/iptal ve entitlement doğrulaması.
           </li>
           <li>
             <strong>Entitlement hizmeti altyapısı:</strong> geliştiricinin talimatları

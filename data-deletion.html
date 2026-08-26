@@ -33,9 +33,10 @@
           <li>Open Legalume and go to <strong>Settings</strong>.</li>
           <li>Select <strong>Delete local data</strong>.</li>
           <li>Review the warning and confirm the destructive action.</li>
-          <li>Keep the app open until it reports completion or a clear retry state.</li>
+          <li>Keep the app open until it reports completion or clearly states that remote cleanup could not be confirmed.</li>
         </ol>
-        <p>This removes app-private Vault and temporary files, recovery records, scheduled reminders, Legalume secure-storage entries and local entitlement installation/session credentials. When the entitlement service is active, the app also attempts authenticated deletion of installation-linked service state.</p>
+        <p>This removes app-private Vault and temporary files, recovery records, local reminder records, Legalume secure-storage entries and local entitlement installation/session credentials. The app also attempts to cancel scheduled Android notifications. When the entitlement service is active, it attempts authenticated deletion of installation-linked service state.</p>
+        <p>If remote installation cleanup or scheduled-notification cancellation cannot be confirmed, Legalume still completes the local wipe and erases the former installation/session credentials. The app does not claim that running local deletion again can target the former installation. Any remaining service state is subject to the code-level TTL and purge limits in the <a href="privacy.html">Privacy Policy</a>; the live production retention path must be verified before release.</p>
 
         <h2>What is not deleted</h2>
         <ul>
