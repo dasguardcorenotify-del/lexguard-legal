@@ -31,7 +31,7 @@
           <a href="privacy_tr.html">TR</a>
         </nav>
         <h1>Legalume Privacy Policy</h1>
-        <p class="meta">Last updated: August 23, 2026 · Applies to the Android release where live AI analysis is disabled</p>
+        <p class="meta">Last updated: August 24, 2026 · Applies to the Android release where live AI analysis is disabled</p>
 
         <h2>1. Product and account scope</h2>
         <p>
@@ -75,11 +75,15 @@
           provider, retention, Data Safety and policy review before activation.
         </p>
         <p>
-          The app has no advertising SDK, first-party remote analytics SDK, or automatic
-          crash-report upload. The bundled Google ML Kit components may independently
-          collect device/app information, performance or API metrics, error events, and
-          per-installation identifiers for diagnostics and usage analytics as described
-          in Google's ML Kit disclosure.
+          The app has no advertising SDK, first-party remote behavioral-analytics SDK, or
+          automatic crash-report upload. Bundled Google SDKs have separate operational
+          telemetry paths. Google ML Kit components may independently collect device/app
+          information, performance or API metrics, error events, and per-installation
+          identifiers for diagnostics and usage analytics as described in Google's ML Kit
+          disclosure. The Google Play Billing library can send library-operation events,
+          billing response/subresponse codes, and error/debug metadata to Google for
+          operational diagnostics. These SDK flows are not first-party Legalume behavioral
+          analytics.
         </p>
 
         <h2>3. User-controlled export and sharing</h2>
@@ -131,10 +135,10 @@
         </p>
 
         <h2>5. Retention</h2>
-        <p>The current purchase-verification code enforces these bounds:</p>
+        <p>The current purchase-verification code constrains configured time-to-live values to these defaults and maxima:</p>
         <table>
           <thead>
-            <tr><th>Server state</th><th>Default</th><th>Maximum</th></tr>
+            <tr><th>Server state</th><th>Default TTL</th><th>Maximum configurable TTL</th></tr>
           </thead>
           <tbody>
             <tr><td>Signed session</td><td>10 minutes</td><td>60 minutes</td></tr>
@@ -146,14 +150,21 @@
           </tbody>
         </table>
         <p>
-          Request nonces expire with their session. Expired state is purged during normal
-          operation or through an authenticated administrative retention operation. The
-          deletion tombstone contains only a keyed installation hash, a globally unique
-          generation, deleting/deleted state, and its expiry; it exists solely to reject
-          late writes and finish deletion safely after an in-flight operation or process
-          crash. The
+          Request nonces expire with their session. Expiry makes state eligible for
+          physical deletion; the code runs retention purge opportunistically during normal
+          service requests or through an authenticated administrative retention operation,
+          rather than claiming deletion at the exact expiry instant. The deletion tombstone
+          contains only a keyed installation hash, a globally unique generation,
+          deleting/deleted state, and its expiry; it exists solely to reject late writes
+          and finish deletion safely after an in-flight operation or process crash. The
           entitlement service uses protected transactional storage for the limited server
           state described above.
+        </p>
+        <p>
+          These are code-level configuration bounds, not proof of the live service's exact
+          deletion time. The production deployment settings, host/proxy logs, database
+          backups, and operation of the purge path must be independently verified before
+          release; this candidate does not assert an unverified live retention duration.
         </p>
         <p>
           Local data remains until the user deletes it, uses the in-app deletion action,
@@ -167,23 +178,35 @@
         <h2>6. Deletion and subscriptions</h2>
         <p>
           Settings → <strong>Delete local data</strong> first blocks ongoing app writes,
-          then removes local Vault/temp files, recovery data, scheduled reminders, the
+          then removes local Vault/temp files, recovery data, local reminder records, the
           complete Legalume secure-storage namespace, and local entitlement
-          installation/session credentials. It also attempts authenticated deletion of
-          installation-linked server state. User-exported backup archives outside
-          app-private storage are not deleted by the app.
+          installation/session credentials. Before erasing those local credentials, it
+          attempts authenticated deletion of installation-linked server state with a
+          bounded retry and attempts cancellation of scheduled Android notifications.
+          User-exported backup archives outside app-private storage are not deleted by the
+          app.
         </p>
         <p>
           When the entitlement service is configured and active, an authenticated deletion
           with no active operation immediately removes that installation's
           sessions/nonces, install/session rate-limit buckets, and installation-linked
           minimal audit events. If an operation is already active, the service first
-          blocks the old installation generation, returns a pending result, and removes
-          that state automatically when the renewable operation lease ends or expires.
-          The minimal deletion-fence tombstone then remains only for the bounded period
-          above. Purchase-token reconciliation, Real-time Developer Notification
-          deduplication, and token-level fraud/decision state are retained only for the
-          bounded periods above. The app has no account to delete.
+          blocks the old installation generation and returns a pending result. That state
+          is finalized when the operation completes or renews, on another authenticated
+          deletion, or by the next normal-request/administrative retention purge after the
+          renewable operation lease expires. The minimal deletion-fence tombstone then
+          remains subject to the TTL and purge boundary above. Purchase-token
+          reconciliation, Real-time Developer Notification deduplication, and token-level
+          fraud/decision state are also subject to the TTL and purge boundary above. The
+          app has no account to delete.
+        </p>
+        <p>
+          If the app cannot confirm remote installation cleanup or scheduled-notification
+          cancellation, it still erases the former local installation/session credentials
+          and reports the relevant cleanup as unconfirmed. It does not claim that running
+          local deletion again can target the former installation. Any remaining service
+          state is governed by the code-level TTL and purge limits above, while the live
+          production retention path remains a mandatory release-verification gate.
         </p>
         <p>
           Deleting Legalume data does not cancel a Google Play subscription. Subscription
@@ -194,8 +217,13 @@
         <h2>7. Other parties and infrastructure</h2>
         <ul>
           <li>
-            <strong>Google Play Billing / Google Android Publisher:</strong> purchase,
-            subscription, refund/void, and entitlement verification.
+            <strong>Google Play Billing:</strong> purchase and subscription operations,
+            plus the library-operation, billing response/subresponse, and error/debug
+            telemetry path described above.
+          </li>
+          <li>
+            <strong>Google Android Publisher:</strong> backend purchase, subscription,
+            refund/void, and entitlement verification.
           </li>
           <li>
             <strong>Entitlement-service infrastructure:</strong> protected network delivery,
